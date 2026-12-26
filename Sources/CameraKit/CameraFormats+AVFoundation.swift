@@ -1,3 +1,4 @@
+#if os(iOS)
 import AVFoundation
 
 // Builds the plain format table (CameraFormats.swift) from a real camera, and maps the
@@ -108,3 +109,4 @@ func freeRecordingBytes() -> Int64? {
     let url = FileManager.default.temporaryDirectory
     return (try? url.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage
 }
+#endif

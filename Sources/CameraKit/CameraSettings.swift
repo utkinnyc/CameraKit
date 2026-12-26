@@ -1,3 +1,4 @@
+#if os(iOS)
 import Foundation
 import Observation
 
@@ -207,3 +208,4 @@ extension CameraController {
         }
     }
 }
+#endif

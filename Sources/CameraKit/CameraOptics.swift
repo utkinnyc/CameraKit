@@ -406,6 +406,7 @@ enum SharpnessMeter {
     }
 }
 
+#if os(iOS)
 /// What to ask iOS 27 for a priority mode: the support query uses Apple's documented form
 /// ("current" for the locked value, "auto" for the free one); the locked value is then set as a
 /// number. (Before, the query passed numbers and every format looked unsupported.)
@@ -431,3 +432,4 @@ struct NativePriorityQuery {
         }
     }
 }
+#endif

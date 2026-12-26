@@ -53,6 +53,7 @@ final class CameraAudioMetadataTests: XCTestCase {
         XCTAssertEqual(m.channels.count, 1, "a channel-count change (mono ↔ stereo) restarts the meters")
     }
 
+#if os(iOS)
     // MARK: Inputs
 
     func testPortTypesMapToKinds() {
@@ -282,6 +283,7 @@ final class CameraAudioMetadataTests: XCTestCase {
         XCTAssertEqual(CameraStorage.thermalText(.critical), "critical")
     }
 
+#endif
     // MARK: Slate, markers, sidecar
 
     func testSlateHeadingAndMovieMetadata() {
@@ -348,14 +350,15 @@ final class CameraAudioMetadataTests: XCTestCase {
         XCTAssertEqual(TakeSidecar.fileName(forMovie: "FlowLab-C.mov"), "FlowLab-C.json")
     }
 
-    func testTakesWriteASidecarFile() throws {
+    func testTakesWriteASidecarFile() async throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("takes-\(UUID())")
         defer { try? FileManager.default.removeItem(at: folder) }
         let takes = CameraTakes(folder: folder)
         try takes.setSlate(title: "Doc", take: 4)
         let metadata = takes.begin(file: "FlowLab-D.mov", videoFormat: "4K 30", audioInput: "iPhone Microphone", audioStereo: false)
         XCTAssertEqual(metadata.first?.identifier, .quickTimeMetadataTitle)
-        XCTAssertEqual(metadata.first?.value as? String, "Doc · Take 4")
+        let title = try await metadata.first?.load(.value)
+        XCTAssertEqual(title as? String, "Doc · Take 4")
         takes.confirmStart()
         _ = try takes.addMarker("look")
         takes.finish(.success(RecordingResult(seconds: 3, save: .saved, endedEarly: nil)), audioClipped: false)

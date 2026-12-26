@@ -8,6 +8,7 @@ import XCTest
 /// sharpness measure, and the live-picture reads.
 @MainActor
 final class CameraOpticsTests: XCTestCase {
+#if os(iOS)
     func testZoomButtonsIncludeOnlyAvailableSensorCropsInDisplayUnits() {
         let stops = [1, 2, 4, 8].map { factor in
             CameraController.Lens(factor: CGFloat(factor), label: CameraController.zoomLabel(CGFloat(factor) / 2))
@@ -19,6 +20,7 @@ final class CameraOpticsTests: XCTestCase {
         XCTAssertEqual(CameraController.zoomButtons(lenses: stops, secondary: [4], multiplier: 0.5, range: 1...50), stops)
         XCTAssertEqual(CameraController.zoomButtons(lenses: stops, secondary: [16], multiplier: 0.5, range: 1...12), stops)
     }
+#endif
 
     // MARK: Shutter angle
 
@@ -101,6 +103,7 @@ final class CameraOpticsTests: XCTestCase {
 
     // MARK: White balance
 
+#if os(iOS)
     func testWhiteBalancePresetTableIsOrderedAndInRange() {
         func k(_ p: WhiteBalancePreset) -> Float { p.fallback.kelvin }
         XCTAssertLessThan(k(.tungsten), k(.fluorescent))
@@ -120,6 +123,7 @@ final class CameraOpticsTests: XCTestCase {
         }
         XCTAssertEqual(CameraController.whiteBalanceValues(.flash).kelvin, WhiteBalancePreset.flash.fallback.kelvin)
     }
+#endif
 
     func testGreyCardNeutralisesTheMeasuredPatch() throws {
         let gains = WhiteBalanceGains(red: 2, green: 1, blue: 1.5)
@@ -317,6 +321,7 @@ final class CameraOpticsTests: XCTestCase {
         XCTAssertGreaterThan(fix.gains.blue, fix.gains.green, "a warm patch needs more blue")
     }
 
+#if os(iOS)
     // MARK: Engine without a camera (the Simulator)
 
     func testEngineRefusesHardwareChangesWithoutACameraAndSaysWhy() async throws {
@@ -346,6 +351,7 @@ final class CameraOpticsTests: XCTestCase {
         camera.cancelOpticsTasks()   // nothing running: harmless
     }
 
+#endif
     func testEngineReadsTheLivePictureEvenWithoutACamera() async throws {
         let camera = CameraController()
         guard camera.liveViewEnabled else { throw XCTSkip("Live view is turned off in this Simulator's settings.") }

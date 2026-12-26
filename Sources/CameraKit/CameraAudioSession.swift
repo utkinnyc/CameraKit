@@ -1,3 +1,4 @@
+#if os(iOS)
 import AVFoundation
 import Observation
 
@@ -440,3 +441,4 @@ public final class CameraAudio {
         if self[keyPath: key] != value { self[keyPath: key] = value }
     }
 }
+#endif

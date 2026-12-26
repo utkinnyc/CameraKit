@@ -1,6 +1,10 @@
 import AVFoundation
 import Photos
+#if os(macOS)
+import AppKit
+#else
 import UIKit
+#endif
 
 /// Saves to the Photos library with add-only access (the app never reads your library).
 enum PhotoLibrary {
@@ -135,7 +139,13 @@ final class MovieRecordingDelegate: NSObject, AVCaptureFileOutputRecordingDelega
         generator.appliesPreferredTrackTransform = true
         generator.maximumSize = CGSize(width: 960, height: 960)
         let poster = try? await generator.image(at: .zero).image
+        #if os(macOS)
+        let jpeg = poster.flatMap {
+            NSBitmapImageRep(cgImage: $0).representation(using: .jpeg, properties: [.compressionFactor: 0.85])
+        }
+        #else
         let jpeg = poster.flatMap { UIImage(cgImage: $0).jpegData(compressionQuality: 0.85) }
+        #endif
         return .success(RecordingResult(seconds: seconds, save: await save(url), endedEarly: error?.localizedDescription,
                                         audioChannels: channels, poster: jpeg))
     }

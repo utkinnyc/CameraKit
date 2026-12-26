@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "CameraKit",
-    platforms: [.iOS("18.0")],
+    platforms: [.iOS("18.0"), .macOS(.v14)],
     products: [.library(name: "CameraKit", targets: ["CameraKit"])],
     targets: [
         .target(name: "CameraKit"),

@@ -407,6 +407,7 @@ final class CameraFormatTests: XCTestCase {
         XCTAssertTrue(JSONSerialization.isValidJSONObject(pro))
     }
 
+#if os(iOS)
     // MARK: Plain values match AVFoundation's
 
     func testPlainValuesMatchAVFoundation() {
@@ -433,6 +434,7 @@ final class CameraFormatTests: XCTestCase {
         XCTAssertEqual(fourCCCode("420v"), kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange)
     }
 
+#endif
     // Device finding (iPhone 17 Pro): 24 MP is never delivered, so list_formats says why.
     func testCatalogExplainsWhy24MegapixelsIsMissing() {
         let catalog = FormatCatalog.describe(self.pro, env: env, photo: PhotoCapabilities(), photoSizes: [mp12])
