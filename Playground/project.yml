@@ -1,0 +1,26 @@
+name: CameraPlayground
+options:
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  CameraKit:
+    path: ..
+targets:
+  CameraPlayground:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: CameraKit
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.CameraKitPlayground
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_NSCameraUsageDescription: Test camera capture and live monitoring.
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Record sound with test videos.
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: Save test captures to Photos.
+    scheme: {}

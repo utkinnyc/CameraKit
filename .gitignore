@@ -1,0 +1,32 @@
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+.DS_Store
+
+# Private Playground inputs, captures and test reports
+Playground/LocalMedia/
+*.heic
+*.dng
+*.mov
+*.mp4
+*.m4a
+*.xcresult/
+*.xcarchive/
+*.ipa
+*.dSYM/
+*.log
+
+# Local signing and environment settings
+.env
+.env.*
+*.env
+!.env.example
+*.local.xcconfig
+*.mobileprovision
+*.provisionprofile
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
