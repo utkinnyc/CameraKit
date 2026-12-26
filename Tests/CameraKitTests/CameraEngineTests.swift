@@ -181,6 +181,7 @@ final class CameraEngineTests: XCTestCase {
         }
     }
 
+#if os(iOS)
     // MARK: The controller (no capture session runs in tests)
 
     func testControllerLendsTheCameraAndRefusesCapturesMeanwhile() async throws {
@@ -229,4 +230,5 @@ final class CameraEngineTests: XCTestCase {
         XCTAssertFalse(camera.wantsRunning)
         XCTAssertNotEqual(camera.status, .running)
     }
+#endif
 }

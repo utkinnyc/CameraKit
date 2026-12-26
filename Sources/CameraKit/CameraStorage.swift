@@ -1,3 +1,4 @@
+#if os(iOS)
 import Foundation
 import UIKit
 
@@ -139,3 +140,4 @@ public final class CameraStorage {
         }
     }
 }
+#endif

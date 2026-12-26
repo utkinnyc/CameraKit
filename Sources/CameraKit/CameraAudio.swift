@@ -124,6 +124,7 @@ public struct AudioMeter: Equatable, Sendable {
     }
 }
 
+#if os(iOS)
 // MARK: - Inputs
 
 public enum AudioInputKind: String, Codable, CaseIterable, Sendable {
@@ -404,3 +405,4 @@ public enum CameraAudioError: LocalizedError, Equatable, Sendable {
         }
     }
 }
+#endif

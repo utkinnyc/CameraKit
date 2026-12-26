@@ -1,3 +1,4 @@
+#if os(iOS)
 import AVFoundation
 import Observation
 import UIKit
@@ -2144,3 +2145,4 @@ public final class CameraController {
 
     enum CameraError: Error { case cannotAdd }
 }
+#endif

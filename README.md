@@ -1,10 +1,10 @@
 # CameraKit
 
-A Swift package for iPhone camera capture and monitoring on iOS 18 and later.
+A Swift package for camera capture and monitoring on iOS 18+ and macOS 14+.
 It uses Apple frameworks and has no external package dependencies. The host app
 owns the interface, app lifecycle and any network connections.
 
-## Try it independently
+## Try the iOS Playground
 
 Open [CameraPlayground](Playground/CameraPlayground.xcodeproj) in Xcode and run
 the CameraPlayground scheme. The project is checked in. To regenerate it, run
@@ -51,17 +51,52 @@ view preference. A sink receives frames on the capture queue and must return pro
 Detach it with setFrameSink(nil). For offline work, inject CVPixelBuffers into a
 standalone FrameTap as shown in [MediaInput.swift](Playground/App/MediaInput.swift).
 
+## Capture on macOS
+
+Use the same CameraKit product and controller in a native Mac app. The included
+Playground remains an iOS app. For a sandboxed or hardened host, enable Camera
+and, if recording sound, Audio Input in Signing & Capabilities. Set the Boolean
+`NSCameraUseContinuityCameraDeviceType` to true in the host's Info.plist to
+identify Continuity Camera separately from built-in cameras.
+
+```swift
+import CameraKit
+
+@MainActor
+func startLocalMonitor(_ camera: CameraController, deviceID: String? = nil) {
+    camera.setLiveViewEnabled(false)
+    camera.setMonitoring(true)
+    camera.start(deviceID: deviceID, includeAudio: false)
+}
+```
+
+List `CameraController.availableCameras` to show each device's `localizedName`
+and pass its `uniqueID` to select it. This includes built-in, external and
+Continuity cameras. With no ID, CameraKit uses the system preference when
+available. A missing explicit ID reports `.unavailable`. Call `stop()` before
+switching inputs. After a disconnect, refresh the list and start again.
+
+Once running, use `session` for an AVFoundation preview and `monitorFrames`
+for local analysis. Check `canCapturePhoto`, `canRecordVideo`, `hasAudio` and
+`liveViewProblem` for the current device. The default `start()` requests the
+default microphone and continues silently if access is denied. Await
+`finishRecording()` before stopping the session to receive the save result.
+Manual iPhone lens, exposure and audio routing controls remain iOS-only.
+
 ## Run the tests
 
-From the package root, choose an installed iPhone simulator in Xcode or run the following command with its name.
+Run `swift test` on macOS for the shared tests and Mac controller tests with
+simulated hardware. For iOS, choose an installed iPhone simulator in Xcode
+or run the following command with its name.
 
 ```sh
 xcodebuild -scheme CameraKit -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test
 ```
 
 Tests cover capture rules, format selection, optics, audio, metadata, frame privacy
-and monitoring with generated images and pixel buffers. The package uses iOS APIs,
-so use an iOS destination even when running tests from a Mac.
+and monitoring with generated images and pixel buffers. On a Mac with a camera,
+also check preview, photo and movie saves, microphone denial, and disconnect
+and reconnect using a host app with the permissions above.
 
 ## Sharing a change
 

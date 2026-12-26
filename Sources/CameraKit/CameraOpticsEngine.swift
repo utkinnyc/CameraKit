@@ -6,6 +6,7 @@ import CoreGraphics
 /// focus, white balance, points of interest) are in CameraController's "Focus, exposure, white
 /// balance" section.
 extension CameraController {
+#if os(iOS)
     // MARK: - Coordinates
 
     /// The clockwise angle that turns the sensor image upright in snapshots, the live view and
@@ -52,6 +53,7 @@ extension CameraController {
     public var focusFramePoint: CGPoint? { activeFocusDevicePoint.map(framePoint(fromDevice:)) }
     public var exposureFramePoint: CGPoint? { activeExposureDevicePoint.map(framePoint(fromDevice:)) }
 
+#endif
     // MARK: - Live-picture reads
 
     private func requireLivePicture() throws {

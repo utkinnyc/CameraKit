@@ -253,6 +253,7 @@ public final class CameraTakes {
     }
 }
 
+#if os(iOS)
 // MARK: - Recording hooks (called from CameraController's recording path)
 
 extension CameraController {
@@ -273,3 +274,4 @@ extension CameraController {
         audio.recordingDidStop()
     }
 }
+#endif
